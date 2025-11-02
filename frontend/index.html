@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Corpus Weather Station – Live</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <!-- Chart.js + date adapter (for time axis) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="title">Corpus Weather Station</div>
+      <div class="status">
+        <span id="conn-dot" class="dot dot-red" title="Disconnected"></span>
+        <span id="conn-text">Disconnected</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel controls">
+        <div class="left">
+          <button id="pauseBtn" class="btn">Pause</button>
+          <span class="meta">
+            Last reading: <span id="lastTime">—</span>
+            &nbsp;&nbsp;| Node: <span id="lastNode">—</span>
+            &nbsp;&nbsp;| RSSI: <span id="lastRssi">—</span> dBm
+          </span>
+        </div>
+        <div class="right">
+          <span class="label">Window:</span>
+          <div class="seg">
+            <button class="seg-btn" data-win="1m">1m</button>
+            <button class="seg-btn active" data-win="5m">5m</button>
+            <button class="seg-btn" data-win="30m">30m</button>
+            <button class="seg-btn" data-win="1h">1h</button>
+            <button class="seg-btn" data-win="24h">24h</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Flood Banner (hidden until triggered) -->
+      <section id="floodBanner" class="banner hidden" role="alert" aria-live="assertive">
+        <div class="banner-left">
+          <span class="pill">FLOOD ALERT</span>
+           <span id="floodText">Water distance ≤ 7.5 cm detected.</span>
+        </div>
+        <div class="banner-right">
+          <button id="ackFlood" class="btn btn-danger" title="Acknowledge and clear the alert">Reset</button>
+        </div>
+      </section>
+
+
+      <section class="grid">
+        <div class="card">
+          <div class="card-title">Temperature (°C)</div>
+          <canvas id="tempChart"></canvas>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Humidity (%RH)</div>
+          <canvas id="humChart"></canvas>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Light (lux)</div>
+          <canvas id="luxChart"></canvas>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Water Level (cm)</div>
+          <canvas id="waterChart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

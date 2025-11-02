@@ -1,0 +1,110 @@
+:root{
+  --bg:#0f1115;
+  --panel:#171a21;
+  --card:#1c2028;
+  --text:#e7e9ee;
+  --muted:#9aa3b2;
+  --accent:#5b8cff;
+  --shadow: 0 8px 24px rgba(0,0,0,0.35);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 24px;
+  border-bottom:1px solid #232735;
+  background:#0d0f14;
+}
+.title{font-size:20px; font-weight:700}
+.status{display:flex; align-items:center; gap:10px; color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot-red{background:#ff4757; box-shadow:0 0 0 4px rgba(255,71,87,.1)}
+.dot-green{background:#2ed573; box-shadow:0 0 0 4px rgba(46,213,115,.08)}
+.container{max-width:1200px; margin:24px auto; padding:0 16px}
+.panel{
+  background:var(--panel);
+  border-radius:var(--radius);
+  padding:16px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:var(--shadow);
+}
+.panel .left{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+.panel .right{display:flex; align-items:center; gap:12px}
+.meta{color:var(--muted)}
+.btn{
+  background:#242a37;
+  color:var(--text);
+  border:1px solid #30384a;
+  padding:6px 12px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.btn:hover{background:#2a3142}
+.seg{display:flex; gap:8px}
+.seg-btn{
+  background:#222736;
+  color:var(--text);
+  border:1px solid #2f3850;
+  padding:6px 10px;
+  border-radius:10px;
+  cursor:pointer;
+  min-width:44px;
+}
+.seg-btn.active{background:var(--accent); border-color:transparent; color:white}
+.grid{
+  margin-top:18px;
+  display:grid;
+  gap:16px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+@media (max-width:900px){
+  .grid{ grid-template-columns:1fr; }
+}
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:14px;
+  box-shadow:var(--shadow);
+  min-height:260px;
+  display:flex;
+  flex-direction:column;
+}
+.card-title{color:var(--muted); margin:4px 6px 10px; font-weight:600}
+canvas{width:100% !important; height:240px !important}
+
+/* --- Flood banner --- */
+.banner{
+  display:flex; align-items:center; justify-content:space-between;
+  margin:16px 0 0; padding:12px 14px;
+  border-radius: var(--radius);
+  background: #271a1a;                /* deep red-ish background */
+  border: 1px solid #5a2a2a;
+  box-shadow: var(--shadow);
+}
+.banner.hidden{ display:none; }
+.banner .pill{
+  display:inline-block; font-weight:700; font-size:12px;
+  padding:4px 8px; margin-right:10px; border-radius:999px;
+  background:#ff4757; color:#fff; letter-spacing:0.4px;
+  box-shadow:0 0 0 4px rgba(255,71,87,.12);
+}
+.banner-left{ display:flex; align-items:center; gap:10px; color:#ffd8dc; }
+.banner-right{ display:flex; align-items:center; gap:8px; }
+
+.btn-danger{
+  border-color:#5a2a2a; background:#3a1d1d;
+}
+.btn-danger:hover{
+  background:#4a2121; border-color:#7a3a3a;
+}
